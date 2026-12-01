@@ -71,6 +71,10 @@ python3 07_yolo_person_following.py --show              # --show needs a monitor
 - **Speed:** a Pi 5 with the NCNN model is recommended. A Pi 4 works but reacts more slowly, so lower `MAX_SPEED`.
 - **Power:** a Pi 5 needs a solid 5 V supply (5 A buck converter or USB-C PD power bank). Brown-outs cause random reboots.
 
+### License note for YOLO
+
+[Ultralytics YOLO](https://github.com/ultralytics/ultralytics) is licensed under **AGPL-3.0**. This repository only imports it; it does not contain Ultralytics code or model weights (`yolo11n.pt` is downloaded by Ultralytics when you run it). Using it in this open-source student project is fine. A commercial or closed-source product built on it needs an [Ultralytics Enterprise license](https://www.ultralytics.com/license), or must itself be released under AGPL-3.0.
+
 Servo jitter is normal with software PWM. On a Pi 3/4 you can smooth it with `sudo apt install pigpio && sudo pigpiod`, then run scripts with `GPIOZERO_PIN_FACTORY=pigpio python3 …`.
 
 ## Tested

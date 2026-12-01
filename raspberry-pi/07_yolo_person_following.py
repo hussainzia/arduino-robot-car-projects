@@ -21,6 +21,10 @@ Install (on the Pi):
     pip install ultralytics ncnn
     yolo export model=yolo11n.pt format=ncnn imgsz=320    # fast model for the Pi
 
+License: this file is MIT like the rest of the repo. It imports Ultralytics YOLO,
+which is AGPL-3.0; commercial / closed-source use of YOLO needs an Ultralytics
+Enterprise license. See README.md "License note for YOLO".
+
 Run:
     python3 07_yolo_person_following.py           # on the robot
     python3 07_yolo_person_following.py --show    # with a preview window
