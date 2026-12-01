@@ -82,7 +82,7 @@ images/                                                photos of the built robot
 | Model | File |
 |-------|------|
 | YOLO person-following robot (Raspberry Pi 5, Pi camera on a servo mast, two-layer chassis) | [`YOLO_Person_Following_Robot.step`](hardware/3d-model/YOLO_Person_Following_Robot.step) |
-| Arduino human-following robot | [`Human_Following_Robot.step`](hardware/3d-model/Human_Following_Robot.step) |
+| Arduino human-following robot (the built robot: Arduino Uno + L298N, two-layer chassis) | [`Human_Following_Robot.step`](hardware/3d-model/Human_Following_Robot.step) |
 
 ![YOLO robot 3D model](hardware/3d-model/yolo_robot_preview.png)
 
@@ -94,7 +94,7 @@ STEP files open in SolidWorks, Fusion 360 and FreeCAD as assemblies with named, 
 
 ## Acknowledgements
 
-- The Arduino human-following robot is based on the project idea popularised by DIY Builder. The code, circuit diagram and 3D models here are our own versions (rewritten for an L298N driver) and do not include DIY Builder's code or images.
+- The Arduino human-following robot is based on the project idea popularised by DIY Builder. The code, circuit diagram and 3D models here are my own versions (rewritten for an L298N driver) and do not include DIY Builder's code or images.
 - The YOLO project uses [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) (AGPL-3.0). This repository only calls it and does not include its code or model weights. See [raspberry-pi/README.md](raspberry-pi/README.md#license-note-for-yolo).
 - Code, documentation, diagrams and 3D models were developed with the help of Claude, an AI assistant by Anthropic. Commits are marked as co-authored.
 
