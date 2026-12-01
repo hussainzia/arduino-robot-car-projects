@@ -1,6 +1,6 @@
 # Arduino & Raspberry Pi Robot Car Projects
 
-Robot car projects for the same 4-wheel chassis: seven for **Arduino Uno** (C++) and six for **Raspberry Pi** (Python). Wire the robot once, then upload or run whichever project you want to try.
+Robot car projects for the same 4-wheel chassis: seven for **Arduino Uno** (C++) and seven for **Raspberry Pi** (Python), including a **YOLO AI person-following robot**. Wire the robot once, then upload or run whichever project you want to try.
 
 ![Built robot and its SolidWorks 3D model](images/robot_and_3d_model.jpg)
 
@@ -26,6 +26,7 @@ Robot car projects for the same 4-wheel chassis: seven for **Arduino Uno** (C++)
 | 04 | [Human Following](raspberry-pi/04_human_following.py) | Follows a person with ultrasonic + servo | HC-SR04, SG90 servo |
 | 05 | [Web Controlled](raspberry-pi/05_web_controlled_robot.py) | Drive from a phone browser over Wi-Fi | none |
 | 06 | [Camera Color Following](raspberry-pi/06_camera_color_following.py) | Follows a red object with OpenCV | Pi camera |
+| 07 | [YOLO Person Following](raspberry-pi/07_yolo_person_following.py) | Follows a person with YOLO AI + ultrasonic safety stop | Pi camera, Pi 5 |
 
 Raspberry Pi wiring, setup and notes: [raspberry-pi/README.md](raspberry-pi/README.md).
 
@@ -70,13 +71,22 @@ The diagram below shows the wiring for projects 01 and 03. For the other project
 
 ```
 arduino/00_Motor_Test/ … 06_Voice_Controlled_Robot/   one Arduino sketch per folder
-raspberry-pi/                                          Python scripts + shared robot_hw.py
+raspberry-pi/                                          Python scripts + shared robot_hw.py + tests
 hardware/circuit_diagram.png                           Arduino wiring diagram
-hardware/3d-model/                                     SolidWorks-ready STEP assembly + preview
+hardware/3d-model/                                     SolidWorks-ready STEP assemblies, previews, CAD source
 images/                                                photos of the built robot
 ```
 
-The 3D model (`hardware/3d-model/Human_Following_Robot.step`) opens in SolidWorks, Fusion 360 and FreeCAD.
+## 3D models (SolidWorks)
+
+| Model | File |
+|-------|------|
+| YOLO person-following robot (Raspberry Pi 5, Pi camera on a servo mast, two-layer chassis) | [`YOLO_Person_Following_Robot.step`](hardware/3d-model/YOLO_Person_Following_Robot.step) |
+| Arduino human-following robot | [`Human_Following_Robot.step`](hardware/3d-model/Human_Following_Robot.step) |
+
+![YOLO robot 3D model](hardware/3d-model/yolo_robot_preview.png)
+
+STEP files open in SolidWorks, Fusion 360 and FreeCAD as assemblies with named, coloured parts. See [hardware/3d-model/README.md](hardware/3d-model/README.md).
 
 ## Team
 
