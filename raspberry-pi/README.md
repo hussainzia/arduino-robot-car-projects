@@ -10,6 +10,7 @@ The same 4-wheel robot car, driven by a Raspberry Pi (3B+, 4 or 5) in Python wit
 | 04 | [`04_human_following.py`](04_human_following.py) | Follows a person; servo scans to find them | HC-SR04, SG90 servo |
 | 05 | [`05_web_controlled_robot.py`](05_web_controlled_robot.py) | Drive it from a phone browser over Wi-Fi | none |
 | 06 | [`06_camera_color_following.py`](06_camera_color_following.py) | Follows a red ball or shirt with the camera | Pi camera module |
+| 07 | [`07_yolo_person_following.py`](07_yolo_person_following.py) | Follows a person using YOLO AI detection, with an ultrasonic safety stop | Pi camera, Pi 5 recommended |
 
 ## Wiring (BCM GPIO numbers)
 
@@ -49,10 +50,29 @@ Stop any script with **Ctrl+C**. Run **01** first. If a side spins backwards, sw
 - **02 / 04:** if the servo looks the wrong way, swap the `LOOK_LEFT` and `LOOK_RIGHT` values. Tune `TURN_TIME` so one turn is about 90°.
 - **03:** adjust each IR module's pot until its LED switches cleanly between line and floor. If the robot never moves on white, set `INVERT = True`.
 - **05:** run it, then open `http://<pi-ip>:5000` on a phone on the same Wi-Fi (`hostname -I` shows the IP). Hold a button to drive; the robot stops by itself if the connection drops.
+- **07 (YOLO):** see the section below.
 - **06:** change `COLOR_RANGES` (HSV) to follow a different color. Add `--show` to see the camera view when a monitor is attached.
+
+## 07 · YOLO person following
+
+![YOLO robot 3D model](../hardware/3d-model/yolo_robot_preview.png)
+
+The camera runs **Ultralytics YOLO11n** and the robot follows the person it locks on to. It steers toward their centre, drives faster when they are far away, stops when they are close, and stops at once if the HC-SR04 sees anything closer than 25 cm. If it loses the person, it turns slowly toward where they were last seen for 4 seconds, then waits.
+
+```bash
+python3 -m venv --system-site-packages ~/yolo && source ~/yolo/bin/activate
+pip install ultralytics ncnn
+yolo export model=yolo11n.pt format=ncnn imgsz=320      # one-time: a faster model for the Pi
+python3 07_yolo_person_following.py --show              # --show needs a monitor or VNC
+```
+
+- **Test without the robot:** `python3 07_yolo_person_following.py --pc` on a laptop with a webcam (motors off).
+- **Tuning:** `TARGET_HEIGHT` sets the follow distance (person height as a fraction of the picture), `K_TURN` sets how hard it steers, and `MAX_SPEED` sets the top speed.
+- **Speed:** a Pi 5 with the NCNN model is recommended. A Pi 4 works but reacts more slowly, so lower `MAX_SPEED`.
+- **Power:** a Pi 5 needs a solid 5 V supply (5 A buck converter or USB-C PD power bank). Brown-outs cause random reboots.
 
 Servo jitter is normal with software PWM. On a Pi 3/4 you can smooth it with `sudo apt install pigpio && sudo pigpiod`, then run scripts with `GPIOZERO_PIN_FACTORY=pigpio python3 …`.
 
 ## Tested
 
-The control logic of every script was tested on a PC with gpiozero's simulated pins, Flask's test client and synthetic camera frames. Speeds, distances and turn times still need tuning on the real robot.
+The control logic of every script is tested on a PC with gpiozero's simulated pins, Flask's test client and synthetic camera frames: run `python3 tests/test_pi_projects.py`. For the YOLO script, the steering, target choice, lost/search logic and main loop are tested with a stand-in detector; the YOLO model itself was not run here. Speeds, distances and turn times still need tuning on the real robot.
