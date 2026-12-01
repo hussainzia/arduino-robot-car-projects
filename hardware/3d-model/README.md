@@ -1,9 +1,22 @@
 # 3D Models
 
-| Model | STEP file | Preview |
-|-------|-----------|---------|
-| **YOLO person-following robot**: two-layer wooden chassis, 4 × TT motors with 65 mm wheels, L298N and 5 V buck converter on the lower deck, Raspberry Pi 5, 2 × 18650 holder and the Pi Camera Module 3 on an SG90 pan servo on the upper deck, HC-SR04 safety sensor at the front | `YOLO_Person_Following_Robot.step` | `yolo_robot_preview.png` |
-| **Arduino human-following robot**: single plate, Arduino Uno + motor shield, SG90 + HC-SR04 on a mast | `Human_Following_Robot.step` | `3d_model_preview.png` |
+## YOLO person-following robot
+
+`YOLO_Person_Following_Robot.step`
+
+![YOLO robot](yolo_robot_preview.png)
+
+- Two-layer wooden chassis with brass standoffs, 4 × TT gear motors, 65 mm wheels
+- Lower deck: L298N motor driver, 5 V buck converter, HC-SR04 safety sensor at the front
+- Upper deck: Raspberry Pi 5, 2 × 18650 battery holder, Pi Camera Module 3 on an SG90 pan servo
+
+## Arduino human-following robot
+
+`Human_Following_Robot.step`
+
+![Arduino robot](3d_model_preview.png)
+
+- Single plate, Arduino Uno + motor shield, SG90 servo and HC-SR04 on a mast
 
 All dimensions are in millimetres. Standard parts use their real sizes (65 mm wheels, TT gear motors, SG90, HC-SR04, Raspberry Pi 5, Camera Module 3, L298N). The chassis plates are modelled on the common 4WD kit (250 × 140 mm) and may differ slightly from yours.
 
