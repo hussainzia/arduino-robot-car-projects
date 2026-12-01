@@ -1,0 +1,58 @@
+# Raspberry Pi Robot Car Projects
+
+The same 4-wheel robot car, driven by a Raspberry Pi (3B+, 4 or 5) in Python with [gpiozero](https://gpiozero.readthedocs.io/). All projects share one wiring setup, defined once in [`robot_hw.py`](robot_hw.py).
+
+| # | Script | What it does | Extra parts |
+|---|--------|--------------|-------------|
+| 01 | [`01_motor_test.py`](01_motor_test.py) | Checks every motor turns the right way | none |
+| 02 | [`02_obstacle_avoiding.py`](02_obstacle_avoiding.py) | Drives around and steers away from walls | HC-SR04, SG90 servo |
+| 03 | [`03_line_following.py`](03_line_following.py) | Follows a black line on a white floor | 2× IR sensors (facing down) |
+| 04 | [`04_human_following.py`](04_human_following.py) | Follows a person; servo scans to find them | HC-SR04, SG90 servo |
+| 05 | [`05_web_controlled_robot.py`](05_web_controlled_robot.py) | Drive it from a phone browser over Wi-Fi | none |
+| 06 | [`06_camera_color_following.py`](06_camera_color_following.py) | Follows a red ball or shirt with the camera | Pi camera module |
+
+## Wiring (BCM GPIO numbers)
+
+| Part | Part pin | Raspberry Pi |
+|------|----------|--------------|
+| L298N | IN1 / IN2 / ENA | GPIO17 / GPIO27 / GPIO12 |
+| L298N | IN3 / IN4 / ENB | GPIO22 / GPIO23 / GPIO13 |
+| L298N | OUT1+OUT2 / OUT3+OUT4 | Left motors / right motors |
+| HC-SR04 | TRIG | GPIO24 |
+| HC-SR04 | ECHO | GPIO25 **through a 1 kΩ + 2 kΩ divider** |
+| HC-SR04 | VCC / GND | 5V / GND |
+| SG90 servo | Signal / + / − | GPIO18 / 5V / GND |
+| IR sensors | Left OUT / Right OUT | GPIO5 / GPIO6 (power them from 3.3V) |
+| Pi camera | Ribbon cable | CSI camera port |
+
+**Important**
+- GPIO pins are 3.3 V only. The HC-SR04 ECHO pin outputs 5 V and **must** go through the voltage divider: ECHO → 1 kΩ → GPIO25, and GPIO25 → 2 kΩ → GND.
+- Remove the ENA and ENB jumpers on the L298N.
+- Power the Pi separately: a USB power bank, or a 5 V buck converter from the 7.4 V battery. Do not use the L298N's 5V pin for the Pi. The battery's − must connect to a Pi GND pin.
+
+## Setup
+
+On Raspberry Pi OS (Bookworm or newer):
+
+```bash
+sudo apt update
+sudo apt install -y python3-gpiozero python3-flask python3-opencv python3-picamera2
+git clone https://github.com/hussainzia/arduino-robot-car-projects.git
+cd arduino-robot-car-projects/raspberry-pi
+python3 01_motor_test.py
+```
+
+Stop any script with **Ctrl+C**. Run **01** first. If a side spins backwards, swap that side's motor wires on the L298N.
+
+## Project notes
+
+- **02 / 04:** if the servo looks the wrong way, swap the `LOOK_LEFT` and `LOOK_RIGHT` values. Tune `TURN_TIME` so one turn is about 90°.
+- **03:** adjust each IR module's pot until its LED switches cleanly between line and floor. If the robot never moves on white, set `INVERT = True`.
+- **05:** run it, then open `http://<pi-ip>:5000` on a phone on the same Wi-Fi (`hostname -I` shows the IP). Hold a button to drive; the robot stops by itself if the connection drops.
+- **06:** change `COLOR_RANGES` (HSV) to follow a different color. Add `--show` to see the camera view when a monitor is attached.
+
+Servo jitter is normal with software PWM. On a Pi 3/4 you can smooth it with `sudo apt install pigpio && sudo pigpiod`, then run scripts with `GPIOZERO_PIN_FACTORY=pigpio python3 …`.
+
+## Tested
+
+The control logic of every script was tested on a PC with gpiozero's simulated pins, Flask's test client and synthetic camera frames. Speeds, distances and turn times still need tuning on the real robot.
