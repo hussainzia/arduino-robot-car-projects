@@ -16,7 +16,9 @@
 
 ![Arduino robot](3d_model_preview.png)
 
-- Single plate, Arduino Uno + motor shield, SG90 servo and HC-SR04 on a mast
+- The built robot: the same two-layer wooden chassis, 4 × TT gear motors and 65 mm wheels
+- Lower deck: Arduino Uno and L298N motor driver (wired as in [circuit_diagram.png](../circuit_diagram.png))
+- Upper deck: 2 × 18650 battery holder, and the HC-SR04 on an SG90 servo at the front
 
 All dimensions are in millimetres. Standard parts use their real sizes (65 mm wheels, TT gear motors, SG90, HC-SR04, Raspberry Pi 5, Camera Module 3, L298N). The chassis plates are modelled on the common 4WD kit (250 × 140 mm) and may differ slightly from yours.
 
@@ -36,8 +38,8 @@ The models are generated from Python with [CadQuery](https://cadquery.readthedoc
 ```bash
 pip install cadquery
 cd cad-source
+python3 robot_arduino.py ../Human_Following_Robot.step
 python3 robot_yolo.py ../YOLO_Person_Following_Robot.step
-python3 robot_base.py ../Human_Following_Robot.step
 ```
 
-Change a dimension at the top of the script (for example `PL, PW` for the plate size or `UP_Z0` for the deck height) and run it again. Every part was checked for overlaps.
+`robot_base.py` holds the shared parts and `robot_yolo.py` the shared chassis. Change a dimension (for example `PL, PW` for the plate size or `UP_Z0` for the deck height in `robot_yolo.py`) and run the scripts again. Every part was checked for overlaps.

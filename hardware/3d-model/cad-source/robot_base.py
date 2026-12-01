@@ -1,4 +1,9 @@
-"""Human-following robot - CadQuery model exported to STEP for SolidWorks.
+"""Shared robot parts library (wheels, TT motors, Arduino Uno, SG90, HC-SR04, ...).
+
+Used by robot_arduino.py (Arduino human-following robot) and robot_yolo.py
+(Raspberry Pi YOLO robot). Running this file directly builds an older
+single-plate concept model with a motor shield; the robot in this repository
+is modelled by robot_arduino.py.
 Units: mm.  +X = front (sensor direction), +Y = left, +Z = up.  Ground at z = 0.
 """
 import cadquery as cq
