@@ -88,11 +88,9 @@ images/                                                photos of the built robot
 
 STEP files open in SolidWorks, Fusion 360 and FreeCAD as assemblies with named, coloured parts. See [hardware/3d-model/README.md](hardware/3d-model/README.md).
 
-## Team
+## Author
 
-| Member | Responsibility |
-|--------|----------------|
-| Hussain Zia | Project lead, design, documentation, technical coordination, soldering |
+**Hussain Zia** ([@hussainzia](https://github.com/hussainzia))
 
 ## Acknowledgements
 
