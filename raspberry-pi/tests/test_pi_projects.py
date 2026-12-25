@@ -50,6 +50,9 @@ print("04 human following ok")
 m5 = load('05_web_controlled_robot.py'); m5.robot = robot
 c = m5.app.test_client()
 assert c.get('/').status_code == 200 and b'Robot control' in c.get('/').data
+import re
+script = re.search(r'<script>(.*?)</script>', m5.PAGE, re.S)[1]
+assert "getElementById('status')" in script and not re.search(r'(?<![\w.])status\.', script)   # bare "status" is window.status
 assert c.post('/move/forward').get_json()['state'] == 'forward' and robot.value == (0.6, 0.6)
 assert c.post('/move/left').status_code == 200 and robot.value == (-0.6, 0.6)
 assert c.post('/move/fly').status_code == 400

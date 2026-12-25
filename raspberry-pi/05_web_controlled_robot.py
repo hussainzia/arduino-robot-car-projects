@@ -37,7 +37,9 @@ PAGE = """<!doctype html>
 <p id="status">ready</p>
 <script>
 let timer=null;
-function send(cmd){fetch('/move/'+cmd,{method:'POST'}).then(r=>r.json()).then(j=>status.textContent=j.state).catch(()=>status.textContent='no connection');}
+// Not named "status": browsers already have window.status, so the text would never change.
+const statusLine=document.getElementById('status');
+function send(cmd){fetch('/move/'+cmd,{method:'POST'}).then(r=>r.json()).then(j=>statusLine.textContent=j.state).catch(()=>statusLine.textContent='no connection');}
 document.querySelectorAll('button').forEach(b=>{
   b.addEventListener('pointerdown',e=>{e.preventDefault();const c=b.dataset.cmd;send(c);clearInterval(timer);if(c!=='stop')timer=setInterval(()=>send(c),200);});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(timer){clearInterval(timer);timer=null;send('stop');}}));
