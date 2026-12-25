@@ -48,8 +48,33 @@ assert m4.step(robot, FakeSensor([200, 200, 200]), servo) == "search"
 print("04 human following ok")
 
 m5 = load('05_web_controlled_robot.py'); m5.robot = robot
-c = m5.app.test_client()
-assert c.get('/').status_code == 200 and b'Robot control' in c.get('/').data
+c = m5.app.test_client(); robot.stop()
+# without the password: login page only, and the motors never move
+assert c.get('/').status_code == 200 and b'Robot login' in c.get('/').data
+assert c.post('/move/forward').status_code == 401 and robot.value == (0, 0)
+assert c.post('/login', data={'password': ''}).status_code == 401     # no password set yet: nobody gets in
+m5.password = 'test-password'; m5.wrong_tries.clear()
+assert c.post('/login', data={'password': 'wrong \u00e9'}).status_code == 401
+assert c.post('/move/forward').status_code == 401 and robot.value == (0, 0)
+# too many tries: even the right password has to wait, but only from that address
+for _ in range(5): c.post('/login', data={'password': 'wrong'})
+assert c.post('/login', data={'password': 'test-password'}).status_code == 429
+other = m5.app.test_client()
+assert other.post('/login', data={'password': 'test-password'}, environ_base={'REMOTE_ADDR': '10.0.0.9'}).status_code == 303
+m5.wrong_tries['127.0.0.1'] = (5, time.monotonic() - m5.WAIT_S - 1)
+# the right password opens the control page
+r5 = c.post('/login', data={'password': 'test-password'}); assert r5.status_code == 303
+assert 'HttpOnly' in r5.headers['Set-Cookie'] and 'SameSite=Strict' in r5.headers['Set-Cookie']
+assert b'Robot control' in c.get('/').data
+# another website cannot use the login
+assert c.post('/move/forward', headers={'Origin': 'https://evil.example'}).status_code == 403 and robot.value == (0, 0)
+assert c.post('/move/forward', headers={'Origin': 'http://localhost'}).status_code == 200
+assert len(m5.choose_password('')) >= 12 and m5.choose_password('') != m5.choose_password('')
+try: m5.choose_password('short'); raise AssertionError('short password accepted')
+except SystemExit: pass
+import re
+script = re.search(r'<script>(.*?)</script>', m5.PAGE, re.S)[1]
+assert "getElementById('status')" in script and not re.search(r'(?<![\w.])status\.', script)   # bare "status" is window.status
 assert c.post('/move/forward').get_json()['state'] == 'forward' and robot.value == (0.6, 0.6)
 assert c.post('/move/left').status_code == 200 and robot.value == (-0.6, 0.6)
 assert c.post('/move/fly').status_code == 400

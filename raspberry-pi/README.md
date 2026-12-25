@@ -49,7 +49,7 @@ Stop any script with **Ctrl+C**. Run **01** first. If a side spins backwards, sw
 
 - **02 / 04:** if the servo looks the wrong way, swap the `LOOK_LEFT` and `LOOK_RIGHT` values. Tune `TURN_TIME` so one turn is about 90°.
 - **03:** adjust each IR module's pot until its LED switches cleanly between line and floor. If the robot never moves on white, set `INVERT = True`.
-- **05:** run it, then open `http://<pi-ip>:5000` on a phone on the same Wi-Fi (`hostname -I` shows the IP). Hold a button to drive; the robot stops by itself if the connection drops.
+- **05:** run it, then open `http://<pi-ip>:5000` on a phone on the same Wi-Fi (`hostname -I` shows the IP). Type the password that the program prints. To choose your own, start it with `ROBOT_PASSWORD='something long' python3 05_web_controlled_robot.py`. The page uses plain HTTP, so use it only on Wi-Fi with a strong password and never open it to the internet. Hold a button to drive; the robot stops by itself if the connection drops.
 - **07 (YOLO):** see the section below.
 - **06:** change `COLOR_RANGES` (HSV) to follow a different color. Add `--show` to see the camera view when a monitor is attached.
 
